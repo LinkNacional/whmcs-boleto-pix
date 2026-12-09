@@ -1,3 +1,9 @@
+## 2.5.4 - 09/12/2026
+
+`Bugs resolvidos`
+
+- Evitar erro (HTTP 500) ao gerar boleto/Pix quando o custom field de Razão Social não está configurado ou o cliente não possui o campo: leitura protegida e validação de razão social ajustada para usar o valor do campo.
+
 ## 2.5.3 - 07/06/23
 
 `Bugs resolvidos`

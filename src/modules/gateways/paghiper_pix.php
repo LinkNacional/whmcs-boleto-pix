@@ -16,7 +16,7 @@ function paghiper_pix_config($params = null)
             <table>
                 <tbody>
                     <tr>
-                        <td>Versão <h2 style='font-weight: bold; margin-top: 0px; font-size: 300%;'>2.5.3</h2></td>
+                        <td>Versão <h2 style='font-weight: bold; margin-top: 0px; font-size: 300%;'>2.5.4</h2></td>
                     </tr>
                 </tbody>
             </table>
@@ -218,11 +218,18 @@ function paghiper_pix_link($params)
     $code = '';
 
     $isValidPayerName = true;
-    $clientPayerName = $clientCustomFields[$payerNameField];
+    $clientPayerName = '';
+
+    // O custom field de razão social é opcional: se não estiver configurado ou o
+    // cliente não tiver o campo, não indexar o array (evita warning -> 500).
+    if ($payerNameField !== '' && array_key_exists($payerNameField, $clientCustomFields)) {
+        $clientPayerName = (string) $clientCustomFields[$payerNameField];
+    }
+
     foreach($clientTaxIds as $clientTaxId) {
         $taxid_value = preg_replace('/\D/', '', $clientTaxId);
 
-        if(strlen($taxid_value) > 11 && empty($params['clientdetails']['companyname']) && empty($payerNameField) && empty($clientPayerName)) {
+        if(strlen($taxid_value) > 11 && empty($params['clientdetails']['companyname']) && empty($clientPayerName)) {
             $isValidPayerName = false;
             $code .= sprintf('<div class="alert alert-danger" role="alert">%s</div>', 'Razão social inválida, atualize seus dados cadastrais.');
         }
